@@ -15,7 +15,7 @@
 | **HeTong-LLM** | Multilingual Large Language Models | Planned |
 | **HeTong-VL** | Vision-Language Models | Planned |
 | **HeTong-Omni** | Omnimodal Foundation Models | Planned |
-| **HeTong-ASR** | Multilingual Speech Recognition | Planned |
+| **HeTong-ASR** | Multilingual Speech Recognition | [HeTong-Omni-ASR-300M on Hugging Face](https://huggingface.co/MUC-HeTong/HeTong-Omni-ASR-300M) |
 | **HeTong-NMT** | Neural Machine Translation | [HeTong-NMT-7B on Hugging Face](https://huggingface.co/MUC-HeTong/HeTong-NMT-7B) |
 | **HeTong-TTS** | Multilingual Text-to-Speech | Planned |
 | **HeTong-Guard** | Foundation Model Safety | Planned |
