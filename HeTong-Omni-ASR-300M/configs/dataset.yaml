@@ -1,0 +1,7 @@
+# Example fairseq2 dataset asset card; train.py generates the active card.
+# This is a template only. The dataset itself is NOT included.
+name: tri_bo_tts50b
+dataset_family: mixture_parquet_asr_dataset
+dataset_config:
+  data: YOUR_DATASET_PARQUET_DIRECTORY/version=0
+tokenizer_ref: omniASR_tokenizer_v1

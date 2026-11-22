@@ -1,0 +1,57 @@
+# Public training recipe override for HeTong-Omni-ASR-300M.
+# Based on the actual tri-tts50b-llm300m-33k experiment config.
+# train.py replaces the placeholder at runtime; this file is not a standalone recipe.
+model:
+  name: omniASR_LLM_300M
+
+dataset:
+  name: tri_bo_tts50b
+  train_split: train
+  valid_split: dev
+  storage_mode: MIXTURE_PARQUET
+  task_mode: ASR
+  mixture_parquet_storage_config:
+    dataset_summary_path: "YOUR_DATASET_PATH/language_distribution_0.tsv"
+    beta_corpus: 0.5
+    beta_language: 0.5
+    fragment_loading:
+      cache: true
+  asr_task_config:
+    # This experiment uses one uniform derived training view: 0.3--20 s.
+    # Source label.jsonl/WAV files are never edited.
+    min_audio_len: 4800
+    max_audio_len: 320000
+    # A100-80G aggressive starting point. Tune in the workflow if VRAM is low/OOM.
+    max_num_elements: 2560000
+    num_seqs_multiple_of: 8
+    batch_shuffle_window: 1
+    normalize_audio: true
+    example_shuffle_window: 1
+    num_prefetch: 4
+
+tokenizer:
+  name: omniASR_tokenizer_v1
+
+optimizer:
+  config:
+    lr: 5.0e-05
+
+trainer:
+  data_parallelism: fsdp
+  fsdp:
+    granularity: stack
+    version: v1
+    fp32_reduce: false
+  freeze_encoder_for_n_steps: 0
+  mixed_precision:
+    dtype: torch.bfloat16
+  grad_accumulation:
+    num_batches: 1
+
+regime:
+  # Same fixed compute budget for real vs +TTS ablation.
+  num_steps: 33000
+  validate_after_n_steps: 1000
+  validate_every_n_steps: 1000
+  checkpoint_every_n_steps: 1000
+  publish_metrics_every_n_steps: 200
