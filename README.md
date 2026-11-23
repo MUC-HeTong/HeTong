@@ -13,16 +13,16 @@
 | Model Series | Description | Status |
 |---|---|---|
 | **HeTong-LLM** | Multilingual Large Language Models | Planned |
-| **HeTong-VL** | Vision-Language Models | Planned |
+| **HeTong-VL** | Vision-Language Models | [Series repository](https://github.com/MUC-HeTong/HeTong-VL) · Project handoff pending |
 | **HeTong-Omni** | Omnimodal Foundation Models | Planned |
-| **HeTong-ASR** | Multilingual Speech Recognition | [HeTong-Omni-ASR-300M on Hugging Face](https://huggingface.co/MUC-HeTong/HeTong-Omni-ASR-300M) |
-| **HeTong-NMT** | Neural Machine Translation | [HeTong-NMT-7B on Hugging Face](https://huggingface.co/MUC-HeTong/HeTong-NMT-7B) |
+| **HeTong-ASR** | Multilingual Speech Recognition | [GitHub series](https://github.com/MUC-HeTong/HeTong-ASR) · [Model weights](https://huggingface.co/MUC-HeTong/HeTong-Omni-ASR-300M) |
+| **HeTong-NMT** | Neural Machine Translation | [GitHub series](https://github.com/MUC-HeTong/HeTong-NMT) · [Model weights](https://huggingface.co/MUC-HeTong/HeTong-NMT-7B) |
 | **HeTong-TTS** | Multilingual Text-to-Speech | Planned |
 | **HeTong-Guard** | Foundation Model Safety | Planned |
 | **HeTong-Agent** | Agent Foundation Models | Planned |
 | **HeTong-Emb** | Multilingual Embedding Models | Planned |
 
-Model weights, inference code, technical reports, and model cards will be released progressively as they become available.
+Model-series repositories now organize the corresponding research code and project documentation. Model weights and datasets are hosted separately on Hugging Face where applicable.
 
 ## Evaluation Ecosystem
 
